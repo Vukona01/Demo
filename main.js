@@ -1,5 +1,5 @@
 /* Khalanga Solar Electrical — shared script (runs on every page) */
-const WA_NUMBER = "27848996047";   // change WhatsApp number here
+const WA_NUMBER = "27731159351";   // change WhatsApp number here
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
