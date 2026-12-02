@@ -13,9 +13,9 @@ burger.addEventListener("click", () => {
 $$(".slot[data-img]").forEach(s => {
   const img = new Image();
   img.alt = s.dataset.label || "";
-  img.loading = "lazy";
-  img.onload = () => s.appendChild(img);
+  img.onerror = () => img.remove();   // keeps the placeholder label if the file is missing
   img.src = s.dataset.img;
+  s.appendChild(img);
 });
 
 /* Projects: filter + lightbox */
