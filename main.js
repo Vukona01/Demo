@@ -10,23 +10,20 @@ burger.addEventListener("click", () => {
 });
 
 /* Photos: show placeholder label if an image file is missing */
-/* Projects: filter + lightbox */
-const gallery = $(".gallery");
-if (gallery) {
-  $$(".filters button").forEach(b => b.addEventListener("click", () => {
-    $$(".filters button").forEach(x => x.classList.toggle("on", x === b));
-    $$("figure", gallery).forEach(f => f.hidden = b.dataset.f !== "all" && f.dataset.c !== b.dataset.f);
-  }));
-  gallery.addEventListener("click", e => {
-    const img = e.target.closest(".slot")?.querySelector("img");
-    if (!img) return;
-    const lb = document.createElement("div");
-    lb.className = "lightbox";
-    lb.innerHTML = `<img src="${img.src}" alt="${img.alt}">`;
-    lb.onclick = () => lb.remove();
-    document.body.appendChild(lb);
-  });
-}
+/* Projects: filter (if present) + lightbox */
+$$(".filters button").forEach(b => b.addEventListener("click", () => {
+  $$(".filters button").forEach(x => x.classList.toggle("on", x === b));
+  $$(".gallery figure").forEach(f => f.hidden = b.dataset.f !== "all" && f.dataset.c !== b.dataset.f);
+}));
+$$(".gallery, .photos").forEach(box => box.addEventListener("click", e => {
+  const img = e.target.closest(".slot")?.querySelector("img");
+  if (!img) return;
+  const lb = document.createElement("div");
+  lb.className = "lightbox";
+  lb.innerHTML = `<img src="${img.src}" alt="${img.alt}">`;
+  lb.onclick = () => lb.remove();
+  document.body.appendChild(lb);
+}));
 
 /* Get a quote: form -> WhatsApp, open/closed badge */
 const form = $("#quote");
