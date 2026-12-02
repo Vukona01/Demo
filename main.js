@@ -10,14 +10,6 @@ burger.addEventListener("click", () => {
 });
 
 /* Photos: show placeholder label if an image file is missing */
-$$(".slot[data-img]").forEach(s => {
-  const img = new Image();
-  img.alt = s.dataset.label || "";
-  img.onerror = () => img.remove();   // keeps the placeholder label if the file is missing
-  img.src = s.dataset.img;
-  s.appendChild(img);
-});
-
 /* Projects: filter + lightbox */
 const gallery = $(".gallery");
 if (gallery) {
