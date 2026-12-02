@@ -42,7 +42,7 @@ p{margin-bottom:14px;max-width:62ch}
 .btn-dark{background:var(--ink);color:#fff}
 .btn-dark:hover{background:var(--ink-2)}
 
-.tab[hidden]{display:none}
+
 
 /* Hero: headline over a real photo slot, sun arc as the one bold shape */
 .hero{display:grid;grid-template-columns:1.1fr .9fr;background:var(--ink);color:#fff;min-height:520px;position:relative;overflow:hidden}
