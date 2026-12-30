@@ -159,3 +159,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--sun-d)}
 .footer{line-height:1.7}
 .footer b{font-size:1.05rem}
 @media(max-width:860px){.cards.two,.kp{grid-template-columns:1fr}}
+
+/* v5: single page */
+main > section[id]{scroll-margin-top:80px}
+.page-head h2{font-size:clamp(2.6rem,6vw,4.6rem);margin:0}
+#services > .wrap,#about > .wrap:last-child{padding-bottom:40px}
